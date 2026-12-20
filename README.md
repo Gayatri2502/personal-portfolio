@@ -16,4 +16,10 @@ npm run lint
 npm run build
 ```
 
-The portfolio is built with React, TypeScript, Vite, Tailwind CSS, Motion, and Lucide icons. Sections are navigated with tabs; project catalogs use in-panel pagination to keep the viewport free of page scrolling.
+The portfolio is built with React, TypeScript, Vite, Tailwind CSS, Motion, and Lucide icons. Sections are navigated with tabs; the AI Lab uses in-panel pagination to keep the viewport free of page scrolling.
+
+## Content
+
+- **AI Lab projects:** `src/data/lab.ts` (mirrors the Alphacentauric AI Lab).
+- **Certifications:** `src/data/certifications.ts` (from LinkedIn). Add `issued` and `credentialUrl` when known.
+- **Themes:** light and dark, toggled in the top bar, saved in `localStorage`, defaulting to the system setting. Colours live in `src/App.css` (`.app-shell`) and `src/glass.css` (dark overrides and the glass material).

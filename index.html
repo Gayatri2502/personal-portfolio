@@ -8,6 +8,15 @@
       content="Gayatri Samal — AI Engineer focused on Generative AI, RAG, agentic systems, and machine learning."
     />
     <meta name="theme-color" content="#f6f4f0" />
+    <script>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      try {
+        var saved = localStorage.getItem('portfolio-theme')
+        var theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme
+      } catch (e) {}
+    </script>
     <title>Gayatri Samal — AI Engineer</title>
   </head>
   <body>

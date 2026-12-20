@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import {
   ArrowDownRight,
+  Award,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -8,6 +9,7 @@ import {
   BriefcaseBusiness,
   Code2,
   Database,
+  FlaskConical,
   GitBranch,
   Globe2,
   Mail,
@@ -16,191 +18,23 @@ import {
   Workflow,
 } from 'lucide-react'
 import Elias from '@/components/ui/elias-author-hero'
+import { CertificationCard } from './components/CertificationCard'
+import { HeroGlassDock } from './components/HeroGlassDock'
+import { LabCard } from './components/LabCard'
+import { ThemeToggle } from './components/ThemeToggle'
+import { useMediaQuery } from './components/useMediaQuery'
+import { useTheme } from './components/useTheme'
+import { certifications, linkedInCertifications } from './data/certifications'
+import { labProjects } from './data/lab'
 import './App.css'
-
-type Project = {
-  name: string
-  description: string
-  stack: string[]
-  repo: string
-  image?: string
-  live?: string
-  status?: 'Pilot' | 'Prototype'
-}
+import './glass.css'
 
 const github = 'https://github.com/Gayatri2502'
-const raw = 'https://raw.githubusercontent.com/Gayatri2502'
-
-const aiProjects: Project[] = [
-  {
-    name: 'Research Studio',
-    description:
-      'Parallel researcher and analyst agents produce cited briefs; a QA agent checks claims, with human approval and 19 automated tests.',
-    stack: ['LangGraph', 'AutoGen', 'FastAPI', 'React'],
-    repo: `${github}/multi-agent-research-assistant-langgraph-autogen-langchain-ollama`,
-    image: `${raw}/multi-agent-research-assistant-langgraph-autogen-langchain-ollama/master/docs/screenshots/research.png`,
-  },
-  {
-    name: 'Textbook Assistant',
-    description:
-      'PDF textbook RAG with BM25 + MiniLM retrieval, exact page/line citations, claim verification, and 20 backend tests.',
-    stack: ['LangChain LCEL', 'Ollama', 'FastAPI', 'React'],
-    repo: `${github}/textbook-assistant-rag-langchain`,
-    image: `${raw}/textbook-assistant-rag-langchain/master/docs/screenshots/study.png`,
-    live: 'https://ai-travel-assistant-lovat.vercel.app',
-  },
-  {
-    name: 'Folio Finance',
-    description:
-      'GenAI financial-report workflow that extracts source-backed figures from voice and documents, then builds lending reports.',
-    stack: ['Next.js', 'Gemini', 'Firebase', 'RAG'],
-    repo: `${github}/AI-PRD`,
-    image: `${raw}/AI-PRD/main/public/folio-landing.png`,
-    live: 'https://folio-finance-red.vercel.app',
-  },
-  {
-    name: 'SolarIQ',
-    description:
-      'Compared forecasting models on 228,096 telemetry rows; adds inverter anomaly detection and battery-dispatch optimization.',
-    stack: ['XGBoost', 'SARIMAX', 'scikit-learn'],
-    repo: `${github}/solariq-intelligence-using-time-series-forecasting-models`,
-  },
-  {
-    name: 'AI Image Studio',
-    description:
-      'Local Stable Diffusion generation with a job queue, saved gallery, and domain LoRA training.',
-    stack: ['Stable Diffusion', 'Diffusers', 'LoRA'],
-    repo: `${github}/ai-image-generator`,
-    image: `${raw}/ai-image-generator/master/screenshot.jpg`,
-  },
-  {
-    name: 'SolarSat AI',
-    description:
-      'GIS frontend prototype using public APIs and sample data to explore solar-asset risk and floating-solar site screening.',
-    stack: ['Leaflet', 'GIS', 'Time series'],
-    repo: `${github}/solarsat-ai`,
-    image: `${raw}/solarsat-ai/main/screenshot.jpg`,
-    status: 'Prototype',
-  },
-  {
-    name: 'AI Voice Receptionist',
-    description:
-      'Voice-agent appointment workflows with intent detection, calendar integrations, call analytics, and a FastAPI service.',
-    stack: ['FastAPI', 'OpenAI', 'Twilio'],
-    repo: `${github}/lead-agent`,
-  },
-  {
-    name: 'Solar Sales Desk · Arka',
-    description:
-      'Vapi requirements assistant for a solar sales workflow; it prepares details for staff review, while live calls and messaging remain disabled in the pilot.',
-    stack: ['Vapi', 'React', 'TypeScript'],
-    repo: `${github}/solar-sales-desk`,
-    status: 'Pilot',
-  },
-  {
-    name: 'Telecom Churn Analytics',
-    description:
-      'Reusable customer-retention analysis with validated CSV input, benchmark tables, and ten charts.',
-    stack: ['Python', 'Pandas', 'Jupyter'],
-    repo: `${github}/telecom-churn-business-analytics-dashboard`,
-  },
-  {
-    name: 'Hand Gesture Recognition',
-    description:
-      'Real-time webcam gesture classification using hand tracking and a trained image model.',
-    stack: ['OpenCV', 'cvzone', 'TensorFlow'],
-    repo: `${github}/Hand-Gesture-Recognition-System`,
-  },
-  {
-    name: 'Data Extraction & NLP',
-    description:
-      'Article extraction and text analysis for sentiment, readability, and structured report output.',
-    stack: ['Python', 'NLTK', 'Pandas'],
-    repo: `${github}/Data-Extraction-NLP`,
-  },
-  {
-    name: 'VDR Market Analysis',
-    description:
-      'Time-series forecasting study of virtual data room market growth.',
-    stack: ['SARIMA', 'ARIMA', 'Prophet'],
-    repo: `${github}/VDR-Market-Analysis`,
-  },
-]
-
-const fullStackProjects: Project[] = [
-  {
-    name: 'Folio Finance',
-    description:
-      'Business-lending workspace for report generation, document extraction, durable jobs, and exports.',
-    stack: ['Next.js', 'Firebase', 'TypeScript'],
-    repo: `${github}/AI-PRD`,
-    image: `${raw}/AI-PRD/main/public/folio-landing.png`,
-    live: 'https://folio-finance-red.vercel.app',
-  },
-  {
-    name: 'PhysioFlow Clinic',
-    description:
-      'Clinic management system with role-enforced access, Google sign-in, and private patient records.',
-    stack: ['Next.js', 'Firebase', 'Firestore'],
-    repo: `${github}/physioflow-clinic`,
-  },
-  {
-    name: 'Studio Workspace',
-    description:
-      'Freelancer dashboard for clients, projects, invoices, expenses, time entries, and reports.',
-    stack: ['React', 'Vite', 'Firebase'],
-    repo: `${github}/Alphacentauric-Studio-House`,
-    image: `${raw}/Alphacentauric-Studio-House/main/dashboard.jpg`,
-    live: 'https://gateway-amber-six.vercel.app',
-  },
-  {
-    name: 'Moonlight Café',
-    description:
-      'Interactive dining concept with a rotating menu, kaiten belt, and local table-booking preview.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS'],
-    repo: `${github}/MOONLIGHT-CAFE-RESERVATIONS`,
-    image: `${raw}/MOONLIGHT-CAFE-RESERVATIONS/main/public/images/conveyor-1.webp`,
-    live: 'https://moonlight-cafe-reservations.vercel.app',
-  },
-  {
-    name: 'StatLab',
-    description:
-      'Interactive statistics lessons delivered as a browser dashboard and a Python learning app.',
-    stack: ['JavaScript', 'Streamlit', 'Plotly'],
-    repo: `${github}/statlab-statistics-playground`,
-    image: `${raw}/statlab-statistics-playground/main/assets/statlab-dashboard.png`,
-    live: 'https://statistics-playground.vercel.app',
-  },
-  {
-    name: 'Global Trade Intelligence',
-    description:
-      'Import/export operations dashboard with spreadsheet sync, audit storage, and scheduled research.',
-    stack: ['Python', 'Supabase', 'Google Sheets'],
-    repo: `${github}/global-trade-intelligence`,
-  },
-  {
-    name: 'Alphacentauric',
-    description:
-      'Official company website built with a TypeScript-based frontend.',
-    stack: ['TypeScript', 'Web'],
-    repo: `${github}/Alphacentauric`,
-    live: 'https://alphacentauric.com/',
-  },
-  {
-    name: 'Textbook Assistant',
-    description:
-      'Full-stack study tool: local-model answers, searchable PDFs, verified citations, and saved evaluations.',
-    stack: ['TypeScript', 'LangChain', 'Ollama'],
-    repo: `${github}/textbook-assistant-rag-langchain`,
-    image: `${raw}/textbook-assistant-rag-langchain/master/docs/screenshots/playground-compare.png`,
-    live: 'https://ai-travel-assistant-lovat.vercel.app',
-  },
-]
 
 const tabs = [
   { id: 'overview', label: 'Overview', icon: Globe2 },
-  { id: 'ai', label: 'AI / ML', icon: BrainCircuit },
-  { id: 'fullstack', label: 'Full stack', icon: Code2 },
+  { id: 'lab', label: 'AI Lab', icon: FlaskConical },
+  { id: 'certifications', label: 'Certifications', short: 'Certs', icon: Award },
   { id: 'skills', label: 'Skills', icon: Workflow },
   { id: 'about', label: 'About', icon: BriefcaseBusiness },
   { id: 'contact', label: 'Contact', icon: Mail },
@@ -299,11 +133,6 @@ const skillGroups = [
   },
 ]
 
-const credentials = [
-  'AWS Certified Generative AI Developer – Professional',
-  'Google Professional ML Engineer',
-  'Claude Certified Architect',
-]
 
 const professionalHighlights = [
   'Programmer Analyst at Cognizant, Hyderabad · May 2025–Present',
@@ -313,88 +142,9 @@ const professionalHighlights = [
   'Winner, National-Level AI/ML Presentation Competition · Walchand College of Engineering · 2023',
 ]
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const [open, setOpen] = useState(false)
-
-  return (
-    <article className={`project-card ${open ? 'is-open' : ''}`}>
-      <div className="project-cover">
-        {project.image ? (
-          <img
-            src={project.image}
-            alt={`${project.name} project screenshot`}
-            loading="lazy"
-          />
-        ) : (
-          <div className="cover-placeholder" aria-hidden="true">
-            <Code2 size={26} strokeWidth={1.4} />
-            <span>{String(index + 1).padStart(2, '0')}</span>
-          </div>
-        )}
-        <div className="cover-shade" />
-        <div className="cover-heading">
-          <div>
-            <span className="cover-serial">PROJECT {String(index + 1).padStart(2, '0')}</span>
-            <h3>{project.name}</h3>
-          </div>
-          <button
-            type="button"
-            className="project-toggle"
-            aria-expanded={open}
-            aria-label={`${open ? 'Close' : 'Open'} ${project.name} details`}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <ArrowUpRight size={17} />
-          </button>
-        </div>
-        <div className="cover-stack">
-          {project.stack.slice(0, 3).map((item) => <span key={item}>{item}</span>)}
-        </div>
-        {project.status && <span className="status-tag">{project.status}</span>}
-      </div>
-      <div className="project-copy">
-        <div className="project-heading">
-          <h3>{project.name}</h3>
-          <div className="project-heading-actions">
-            <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
-            <button
-              type="button"
-              aria-label={`Close ${project.name} details`}
-              onClick={(event) => {
-                setOpen(false)
-                event.currentTarget.blur()
-              }}
-            >
-              <ArrowDownRight size={14} />
-            </button>
-          </div>
-        </div>
-        <p>{project.description}</p>
-        <div className="project-footer">
-          <div className="project-stack" aria-label="Technologies">
-            {project.stack.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
-          </div>
-          <div className="project-links">
-            <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`${project.name} source on GitHub`}>
-              <GitBranch size={15} />
-            </a>
-            {project.live && (
-              <a href={project.live} target="_blank" rel="noreferrer" aria-label={`${project.name} live website`}>
-                <ArrowUpRight size={16} />
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    </article>
-  )
-}
-
 function VoiceIntroduction({ className = '' }: { className?: string }) {
   return (
-    <section className={`voice-introduction ${className}`} aria-label="Voice introduction">
+    <section className={`voice-introduction glass ${className}`} aria-label="Voice introduction">
       <div className="voice-introduction-heading">
         <Volume2 size={16} aria-hidden="true" />
         <div>
@@ -413,14 +163,14 @@ function VoiceIntroduction({ className = '' }: { className?: string }) {
 function App() {
   const [activeTab, setActiveTab] = useState<TabId>('overview')
   const [projectPage, setProjectPage] = useState(0)
+  const { theme, toggle: toggleTheme } = useTheme()
+  const isWide = useMediaQuery('(min-width: 1051px)')
+  const isPhone = useMediaQuery('(max-width: 640px)')
   const activeIndex = tabs.findIndex((tab) => tab.id === activeTab)
-  const projects = activeTab === 'ai' ? aiProjects : fullStackProjects
-  const pageSize = 4
-  const pageCount = Math.ceil(projects.length / pageSize)
-  const visibleProjects = projects.slice(
-    projectPage * pageSize,
-    projectPage * pageSize + pageSize,
-  )
+  const pageSize = isWide ? 3 : isPhone ? 1 : 2
+  const pageCount = Math.ceil(labProjects.length / pageSize)
+  const currentPage = Math.min(projectPage, pageCount - 1)
+  const visibleProjects = labProjects.slice(currentPage * pageSize, currentPage * pageSize + pageSize)
 
   function selectTab(tab: TabId) {
     setActiveTab(tab)
@@ -428,7 +178,7 @@ function App() {
   }
 
   function moveProjectPage(direction: -1 | 1) {
-    setProjectPage((page) => (page + direction + pageCount) % pageCount)
+    setProjectPage((currentPage + direction + pageCount) % pageCount)
   }
 
   return (
@@ -442,7 +192,7 @@ function App() {
         </a>
 
         <nav className="tab-list" aria-label="Portfolio sections" role="tablist">
-          {tabs.map(({ id, label, icon: Icon }, index) => (
+          {tabs.map(({ id, label, icon: Icon, ...rest }, index) => (
             <button
               key={id}
               type="button"
@@ -454,7 +204,8 @@ function App() {
             >
               <span className="tab-index">{String(index + 1).padStart(2, '0')}</span>
               <Icon size={17} strokeWidth={1.7} />
-              <span>{label}</span>
+              <span className={'short' in rest ? 'tab-label-long' : undefined}>{label}</span>
+              {'short' in rest && <span className="tab-label-short">{rest.short}</span>}
               {activeTab === id && <ArrowDownRight className="tab-current" size={16} />}
             </button>
           ))}
@@ -470,10 +221,13 @@ function App() {
             <span className="breadcrumb-divider">/</span>
             <span>{tabs[activeIndex].label.toUpperCase()}</span>
           </div>
-          <a href="mailto:gsamal.hireme@gmail.com" className="top-contact">
-            <span>Let’s talk</span>
-            <ArrowUpRight size={15} />
-          </a>
+          <div className="topline-actions">
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+            <a href="mailto:gsamal.hireme@gmail.com" className="top-contact">
+              <span>Let’s talk</span>
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
         </header>
 
         <section
@@ -520,6 +274,10 @@ function App() {
                 }}
               />
               <VoiceIntroduction className="desktop-voice-introduction" />
+              <HeroGlassDock
+                onOpenLab={() => selectTab('lab')}
+                onOpenCertifications={() => selectTab('certifications')}
+              />
               <section className="mobile-overview" aria-label="Introduction">
                 <div className="mobile-introduction">
                   <div className="mobile-introduction-heading">
@@ -557,44 +315,63 @@ function App() {
             </div>
           )}
 
-          {(activeTab === 'ai' || activeTab === 'fullstack') && (
-            <div className="projects-view">
+          {activeTab === 'lab' && (
+            <div className="lab-view">
+              <div className="glass-backdrop" aria-hidden="true"><i /><i /><i /></div>
               <div className="section-heading">
                 <div>
-                  <p className="eyebrow"><span className="eyebrow-mark" /> Selected work</p>
-                  <h1>{activeTab === 'ai' ? 'Applied AI & ML' : 'Full-stack products'}</h1>
+                  <p className="eyebrow"><span className="eyebrow-mark" /> Alphacentauric AI Lab</p>
+                  <h1>AI Lab</h1>
                   <p className="section-description">
-                    {activeTab === 'ai'
-                      ? 'Generative AI, retrieval, agentic workflows, forecasting, and applied ML.'
-                      : 'Product interfaces and software systems built across the stack.'}
+                    Experiments in agents, retrieval, forecasting and generative models. Most run live in the browser.
                   </p>
                 </div>
                 <div className="page-controls" aria-label="Project pages">
                   <span className="page-count">
-                    {String(projectPage + 1).padStart(2, '0')}
+                    {String(currentPage + 1).padStart(2, '0')}
                     <i>/</i>
                     {String(pageCount).padStart(2, '0')}
                   </span>
-                  <button type="button" onClick={() => moveProjectPage(-1)} aria-label="Previous projects">
+                  <button type="button" className="glass" onClick={() => moveProjectPage(-1)} aria-label="Previous projects">
                     <ArrowLeft size={17} />
                   </button>
-                  <button type="button" onClick={() => moveProjectPage(1)} aria-label="Next projects">
+                  <button type="button" className="glass" onClick={() => moveProjectPage(1)} aria-label="Next projects">
                     <ArrowRight size={17} />
                   </button>
                 </div>
               </div>
-              <div className="project-grid">
+              <div className="lab-grid" style={{ '--cols': pageSize } as CSSProperties}>
                 {visibleProjects.map((project, index) => (
-                  <ProjectCard
-                    key={project.name}
-                    project={project}
-                    index={projectPage * pageSize + index}
-                  />
+                  <LabCard key={project.name} project={project} index={currentPage * pageSize + index} />
                 ))}
               </div>
               <div className="project-pagination" aria-live="polite">
-                {projects.length} public projects
-                <span>{String((projectPage * pageSize) + 1).padStart(2, '0')}–{String(Math.min((projectPage + 1) * pageSize, projects.length)).padStart(2, '0')}</span>
+                {labProjects.length} lab projects
+                <span>
+                  {String(currentPage * pageSize + 1).padStart(2, '0')}–
+                  {String(Math.min((currentPage + 1) * pageSize, labProjects.length)).padStart(2, '0')}
+                </span>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'certifications' && (
+            <div className="certs-view">
+              <div className="glass-backdrop is-certs" aria-hidden="true"><i /><i /><i /></div>
+              <div className="section-heading">
+                <div>
+                  <p className="eyebrow"><span className="eyebrow-mark" /> Licenses &amp; certifications</p>
+                  <h1>Certified to build.</h1>
+                  <p className="section-description">
+                    Cloud, machine learning and LLM credentials, as listed on my LinkedIn profile.
+                  </p>
+                </div>
+                <a className="glass-button" href={linkedInCertifications} target="_blank" rel="noreferrer">
+                  All on LinkedIn <ArrowUpRight size={13} />
+                </a>
+              </div>
+              <div className="cert-grid">
+                {certifications.map((cert) => <CertificationCard key={cert.name} cert={cert} />)}
               </div>
             </div>
           )}
@@ -651,7 +428,7 @@ function App() {
                   </ul>
                   <div className="credential-list">
                     <strong>Certifications</strong>
-                    {credentials.map((credential) => <span key={credential}>{credential}</span>)}
+                    {certifications.map((cert) => <span key={cert.name}>{cert.name}</span>)}
                   </div>
                   <div className="about-facts">
                     <span><MapPin size={15} /> Pune, Maharashtra, India</span>
