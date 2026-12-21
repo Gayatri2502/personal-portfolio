@@ -43,7 +43,7 @@ export function HeroGlassDock({ onOpenLab, onOpenCertifications }: HeroGlassDock
           <ArrowUpRight className="dock-arrow" size={14} aria-hidden="true" />
         </div>
         <strong>{certifications.length} certifications</strong>
-        <small>{[...new Set(certifications.map((cert) => cert.issuer.split(' ')[0]))].join(' · ')}</small>
+        <small>OpenAI · AWS · Anthropic · Google</small>
       </GlassCard>
 
       <GlassCard className="dock-card" tint="46 196 140">

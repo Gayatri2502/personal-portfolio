@@ -363,7 +363,7 @@ function App() {
                   <p className="eyebrow"><span className="eyebrow-mark" /> Licenses &amp; certifications</p>
                   <h1>Certified to build.</h1>
                   <p className="section-description">
-                    Cloud, machine learning and LLM credentials, as listed on my LinkedIn profile.
+                    {certifications.length} credentials from OpenAI, AWS, Anthropic, Google and more, as listed on my LinkedIn profile.
                   </p>
                 </div>
                 <a className="glass-button" href={linkedInCertifications} target="_blank" rel="noreferrer">
@@ -428,7 +428,7 @@ function App() {
                   </ul>
                   <div className="credential-list">
                     <strong>Certifications</strong>
-                    {certifications.map((cert) => <span key={cert.name}>{cert.name}</span>)}
+                    {certifications.filter((cert) => cert.featured).map((cert) => <span key={cert.name}>{cert.name}</span>)}
                   </div>
                   <div className="about-facts">
                     <span><MapPin size={15} /> Pune, Maharashtra, India</span>
